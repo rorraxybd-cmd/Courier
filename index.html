@@ -1,1120 +1,340 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Courier Staff Sheet - Manager, Rider &amp; Driver</title>
-<link rel="icon" type="image/png" href="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png">
-<meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!-- ... existing code ... -->
 <style>
 :root {
   --bg: #000000;
-  --card: #08080e;
   --gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
   --shimmer: linear-gradient(110deg, #bf953f 0%, #fcf6ba 20%, #b38728 40%, #fff8d6 50%, #aa771c 65%, #fcf6ba 85%, #bf953f 100%);
-  --gold-solid: #d4af37;
   --pink: #ff2a85;
   --pink-grad: linear-gradient(135deg, #ff2a85 0%, #ff479b 100%);
   --white: #ffffff;
   --gray: #9ca3af;
   --font: 'Poppins', sans-serif;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: #000000;
-  color: var(--white);
-  font-family: var(--font);
-  font-size: 14px;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 14px 96px 14px;
-  text-transform: uppercase;
-}
-
-.main-container {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes goldShimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.shimmer-text, .gold-title {
-  font-weight: 800;
-  background: var(--shimmer);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: goldShimmer 4s ease-in-out infinite;
-}
-
-.top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.brand-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-logo {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  background: #000000;
-  border-radius: 12px;
-}
-
-.soft-card {
-  background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%);
-  border-radius: 18px;
-  padding: 20px 16px;
-  width: 100%;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
-  animation: fadeIn 0.24s ease-out;
-}
-
-.card-title {
-  font-size: 0.82rem;
-  font-weight: 800;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.role-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.role-chip {
-  background: rgba(255, 255, 255, 0.035);
-  border-radius: 14px;
-  padding: 13px 8px;
-  text-align: center;
-  cursor: pointer;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #d1d5db;
-  transition: all 0.2s ease;
-}
-
-.role-chip.active {
-  background: linear-gradient(145deg, rgba(212, 175, 55, 0.2) 0%, rgba(255, 42, 133, 0.12) 100%);
-  color: #fcf6ba;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 640px) {
-  .form-grid { grid-template-columns: 1fr; gap: 10px; }
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.form-group.full {
-  grid-column: 1 / -1;
-}
-
-.form-group label {
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: #e5e7eb;
-}
-
-.req-star {
-  color: var(--pink);
-  margin-left: 2px;
-}
-
-.field, .select-field {
-  width: 100%;
-  background: #0e0e16;
-  border: none;
-  border-radius: 12px;
-  padding: 11px 13px;
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-family: var(--font);
-  outline: none;
-  text-transform: none;
-}
-
-.field:focus, .select-field:focus {
-  background: #131320;
-  box-shadow: 0 0 0 1.5px rgba(212, 175, 55, 0.35);
-}
-
-.btn-gold {
-  background: var(--shimmer);
-  background-size: 220% auto;
-  animation: goldShimmer 3.5s ease-in-out infinite;
-  border: none;
-  border-radius: 12px;
-  padding: 10px 15px;
-  color: #000000;
-  font-weight: 800;
-  font-size: 0.7rem;
-  font-family: var(--font);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-transform: uppercase;
-}
-
-.btn-pink {
-  background: var(--pink-grad);
-  border: none;
-  border-radius: 12px;
-  padding: 9px 13px;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.68rem;
-  font-family: var(--font);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-transform: uppercase;
-}
-
-.btn-soft {
-  background: rgba(255, 255, 255, 0.05);
-  border: none;
-  border-radius: 11px;
-  padding: 9px 13px;
-  color: #e5e7eb;
-  font-weight: 700;
-  font-size: 0.68rem;
-  font-family: var(--font);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.btn-soft:hover {
-  background: rgba(212, 175, 55, 0.12);
-  color: #fcf6ba;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 720px) {
-  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-}
-
-.stat-tile {
-  background: linear-gradient(155deg, #0e0e18 0%, #08080e 100%);
-  border-radius: 16px;
-  padding: 15px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
-}
-
-.stat-tile span:first-child {
-  font-size: 0.58rem;
-  color: var(--gray);
-  font-weight: 700;
-}
-
-.stat-tile .num {
-  font-size: 1.2rem;
-  font-weight: 800;
-}
-
-.parcel-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.parcel-item {
-  background: rgba(255, 255, 255, 0.025);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.parcel-item.urgent-card {
-  background: linear-gradient(145deg, rgba(255, 42, 133, 0.12) 0%, rgba(212, 175, 55, 0.06) 100%);
-  box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.35);
-}
-
-.parcel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.parcel-code {
-  font-family: monospace;
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: #fcf6ba;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 9px;
-  border-radius: 99px;
-  font-size: 0.56rem;
-  font-weight: 800;
-}
-
-.badge-urgent { background: rgba(255, 42, 133, 0.22); color: #ff69a8; }
-.badge-status { background: rgba(212, 175, 55, 0.15); color: #fcf6ba; }
-.badge-route { background: rgba(74, 222, 128, 0.14); color: #4ade80; }
-
-.urgent-banner {
-  background: rgba(255, 42, 133, 0.14);
-  border-radius: 11px;
-  padding: 8px 11px;
-  font-size: 0.72rem;
-  color: #ffd1e6;
-  text-transform: none;
-}
-
-.parcel-meta {
-  font-size: 0.74rem;
-  color: #e5e7eb;
-  text-transform: none;
-  line-height: 1.45;
-}
-
-.parcel-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.notif-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 240px;
-  overflow-y: auto;
-}
-
-.notif-row {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 12px;
-  padding: 10px 12px;
-  text-transform: none;
-  font-size: 0.72rem;
-}
-
-.date-group-card {
-  background: rgba(255, 255, 255, 0.025);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-}
-
-.date-group-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #fcf6ba;
-}
-
-.log-entry-line {
-  font-size: 0.7rem;
-  color: #e5e7eb;
-  text-transform: none;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.scanner-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(6px);
-  z-index: 9995;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.scanner-backdrop.open {
-  display: flex;
-}
-
-.scanner-box {
-  background: #090910;
-  border-radius: 18px;
-  padding: 18px;
-  width: 100%;
-  max-width: 440px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-#qrCameraVideo {
-  width: 100%;
-  max-height: 260px;
-  border-radius: 14px;
-  background: #000000;
-  object-fit: cover;
-}
-
-.toast-bar {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #0d0d16;
-  color: #ffffff;
-  padding: 11px 18px;
-  border-radius: 99px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: none;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.24s ease;
-  z-index: 99999;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
-}
-
-.toast-bar.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.turnstile-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 6px;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; min-height: 100vh; overflow-x: hidden; background: #000; color: var(--white); font-family: var(--font); font-size: 14px; }
+body { display: flex; flex-direction: column; align-items: center; padding: 20px 14px 96px; text-transform: uppercase; }
+.wrap { width: 100%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+@keyframes goldShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.shimmer-text, .gold-title { font-weight: 800; background: var(--shimmer); background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: goldShimmer 4s ease-in-out infinite; }
+.top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 12px; }
+.card { background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%); border-radius: 18px; padding: 20px 16px; width: 100%; box-shadow: 0 10px 32px rgba(0,0,0,0.65); }
+.card-title { font-size: 0.82rem; font-weight: 800; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; } }
+.field-wrap { display: flex; flex-direction: column; gap: 5px; }
+.field-wrap.full { grid-column: 1 / -1; }
+.field-wrap label { font-size: 0.64rem; font-weight: 700; color: #e5e7eb; }
+.input, .select { width: 100%; background: #0e0e16; border: none; border-radius: 12px; padding: 11px 13px; color: #fff; font-size: 0.78rem; font-family: var(--font); outline: none; text-transform: none; }
+.btn-gold { background: var(--shimmer); background-size: 220% auto; animation: goldShimmer 3.5s ease-in-out infinite; border: none; border-radius: 12px; padding: 10px 14px; color: #000; font-weight: 800; font-size: 0.68rem; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; text-decoration: none; }
+.btn-pink { background: var(--pink-grad); border: none; border-radius: 12px; padding: 9px 13px; color: #fff; font-weight: 800; font-size: 0.68rem; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; text-decoration: none; }
+.btn-soft { background: rgba(255,255,255,0.05); border: none; border-radius: 11px; padding: 9px 13px; color: #e5e7eb; font-weight: 700; font-size: 0.68rem; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; text-decoration: none; }
+.portal-tile { background: linear-gradient(155deg, #0e0e18 0%, #08080e 100%); border-radius: 16px; padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 0.56rem; font-weight: 800; background: rgba(212,175,55,0.15); color: #fcf6ba; }
+.badge-lock { background: rgba(255,42,133,0.18); color: #ff7bb3; }
+.badge-ok { background: rgba(74,222,128,0.15); color: #4ade80; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0d0d16; color: #fff; padding: 11px 18px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; text-transform: none; opacity: 0; pointer-events: none; transition: all 0.24s ease; z-index: 99999; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.turnstile-wrap { display: flex; justify-content: center; margin-top: 6px; }
 </style>
 </head>
 <body>
-<div class="main-container">
+<div class="wrap">
   <header class="top-bar">
-    <div class="brand-left">
-      <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png" alt="Rorraxy" class="brand-logo">
+    <div class="brand">
+      <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png" alt="Rorraxy" onerror="this.src='https://placehold.co/48x48/08080e/d4af37?text=RX'">
       <div>
-        <h1 class="shimmer-text" style="font-size:1.12rem;letter-spacing:1px" id="staffHeaderTitle">COURIER STAFF SHEET</h1>
-        <p style="font-size:0.64rem;color:var(--gray);text-transform:none" id="staffHeaderSub">Manager, Rider &amp; Driver Custody &amp; Delivery Console</p>
+        <h1 class="shimmer-text" style="font-size:1.12rem">RORRAXY COURIER HUB</h1>
+        <p style="font-size:0.62rem;color:var(--gray);text-transform:none">Internal Staff Permission Gate &amp; Role Sheet Router</p>
       </div>
     </div>
-    <div id="staffSessionBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap">
-      <span id="staffIdentityPill" class="badge badge-status">STAFF</span>
-      <button type="button" class="btn-soft" onclick="refreshStaffConsole()"><i class="fa-solid fa-rotate"></i> REFRESH</button>
-      <button type="button" class="btn-soft" onclick="logoutStaff()"><i class="fa-solid fa-right-from-bracket"></i> LOGOUT</button>
+    <div id="hubStatusBar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span id="staffGateBadge" class="badge badge-lock"><i class="fa-solid fa-lock"></i> INTERNAL STAFF LOCKED</span>
+      <button type="button" id="clearGateBtn" class="btn-soft" style="display:none" onclick="clearInternalGate()"><i class="fa-solid fa-rotate-left"></i> LOCK GATE</button>
     </div>
   </header>
 
-  <!-- TWO-STEP VERIFICATION LOGIN -->
-  <section id="staffLoginSection" class="soft-card">
+  <!-- INTERNAL STAFF PERMISSION CODE / VERIFICATION GATE -->
+  <section id="staffPermissionCard" class="card">
     <div class="card-title">
-      <span class="shimmer-text"><i class="fa-solid fa-user-shield"></i> STAFF VERIFICATION LOGIN</span>
-      <span style="font-size:0.62rem;color:var(--gray);text-transform:none">Email + Mobile + 6-Digit Code</span>
+      <span class="shimmer-text"><i class="fa-solid fa-shield-halved"></i> INTERNAL STAFF PERMISSION GATE (RIDER / MANAGER / DRIVER)</span>
+      <span style="font-size:0.62rem;color:#facc15;text-transform:none">Prevents unauthorized public onboarding</span>
     </div>
 
-    <div class="role-tabs">
-      <div class="role-chip active" data-role="rider" onclick="selectLoginRole('rider', this)"><i class="fa-solid fa-motorcycle"></i><br>RIDER</div>
-      <div class="role-chip" data-role="manager" onclick="selectLoginRole('manager', this)"><i class="fa-solid fa-user-tie"></i><br>MANAGER</div>
-      <div class="role-chip" data-role="driver" onclick="selectLoginRole('driver', this)"><i class="fa-solid fa-truck"></i><br>DRIVER / TRUCK</div>
-    </div>
-
-    <div id="staffRequestBox">
-      <form class="form-grid" onsubmit="requestStaffCode(event)">
-        <div class="form-group">
-          <label>EMAIL ADDRESS<span class="req-star">*</span></label>
-          <input type="email" id="sEmail" class="field" placeholder="staff@example.com" required>
+    <div id="gateStep1">
+      <form class="grid-2" onsubmit="requestInternalStaffGate(event)">
+        <div class="field-wrap">
+          <label>STAFF ROLE</label>
+          <select id="gRole" class="select">
+            <option value="rider">RIDER (DELIVERY SHEET)</option>
+            <option value="manager">HUB MANAGER (MANAGER SHEET)</option>
+            <option value="driver">DRIVER / TRUCK (TRANSPORT SHEET)</option>
+          </select>
         </div>
-        <div class="form-group">
-          <label>MOBILE NUMBER<span class="req-star">*</span></label>
-          <input type="tel" id="sMobile" class="field" placeholder="+8801700000000" required>
+        <div class="field-wrap">
+          <label>STAFF PERMISSION / INVITE CODE</label>
+          <input type="password" id="gInviteCode" class="input" placeholder="Enter internal staff code (or Admin passkey)" required>
         </div>
-        <div class="form-group">
+        <div class="field-wrap">
+          <label>STAFF EMAIL</label>
+          <input type="email" id="gEmail" class="input" placeholder="staff@example.com" required>
+        </div>
+        <div class="field-wrap">
+          <label>STAFF MOBILE NUMBER</label>
+          <input type="tel" id="gMobile" class="input" placeholder="+8801700000000" required>
+        </div>
+        <div class="field-wrap">
           <label>FULL NAME</label>
-          <input type="text" id="sFullName" class="field" placeholder="Your Name">
+          <input type="text" id="gName" class="input" placeholder="Staff Full Name">
         </div>
-        <div class="form-group">
+        <div class="field-wrap">
           <label>ZONE / HUB</label>
-          <input type="text" id="sZone" class="field" value="Rangpur" placeholder="Rangpur / Dhaka / etc.">
+          <input type="text" id="gZone" class="input" value="Rangpur">
         </div>
-        <div class="form-group full">
+        <div class="field-wrap full">
           <div class="turnstile-wrap">
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYVWyF9x23SfIId" data-theme="dark"></div>
           </div>
         </div>
-        <div class="form-group full">
-          <button type="submit" id="sSendBtn" class="btn-gold" style="width:100%;padding:12px">
-            SEND 6-DIGIT CODE <i class="fa-solid fa-paper-plane"></i>
+        <div class="field-wrap full">
+          <button type="submit" id="gSendBtn" class="btn-gold" style="width:100%;padding:12px">
+            VERIFY PERMISSION CODE &amp; SEND 6-DIGIT OTP <i class="fa-solid fa-key"></i>
           </button>
         </div>
       </form>
     </div>
 
-    <div id="staffVerifyBox" style="display:none;max-width:420px;margin:0 auto">
+    <div id="gateStep2" style="display:none;max-width:420px;margin:0 auto">
       <p style="font-size:0.72rem;color:#d1d5db;text-transform:none;text-align:center;margin-bottom:10px">
-        Enter 6-digit code for <strong id="sVerifyTarget" style="color:#fcf6ba"></strong>
+        Enter 6-digit verification code sent to <strong id="gTargetLabel" style="color:#fcf6ba"></strong>
       </p>
-      <form onsubmit="verifyStaffCode(event)" style="display:flex;flex-direction:column;gap:10px">
-        <input type="text" id="sCodeInput" class="field" maxlength="6" pattern="[0-9]*" inputmode="numeric" placeholder="000000" required style="text-align:center;letter-spacing:6px;font-size:1.15rem;font-weight:800">
-        <button type="submit" id="sVerifyBtn" class="btn-gold" style="width:100%;padding:12px">
-          VERIFY &amp; OPEN SHEET <i class="fa-solid fa-right-to-bracket"></i>
+      <form onsubmit="verifyInternalStaffOtp(event)" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" id="gOtpCode" class="input" maxlength="6" pattern="[0-9]*" inputmode="numeric" placeholder="000000" required style="text-align:center;letter-spacing:6px;font-size:1.15rem;font-weight:800">
+        <button type="submit" id="gVerifyBtn" class="btn-gold" style="width:100%;padding:12px">
+          CONFIRM PERMISSION &amp; UNLOCK ROLE SHEET <i class="fa-solid fa-circle-check"></i>
         </button>
-        <button type="button" class="btn-soft" onclick="resetStaffLoginSteps()">BACK</button>
+        <button type="button" class="btn-soft" onclick="backToGateStep1()">BACK</button>
       </form>
     </div>
   </section>
 
-  <!-- ACTIVE STAFF WORKSPACE -->
-  <div id="staffWorkspace" style="display:none;flex-direction:column;gap:14px">
-    <section class="stats-grid">
-      <div class="stat-tile">
-        <span>STAFF ID</span>
-        <span class="num gold-title" id="stIdVal" style="font-size:0.95rem">--</span>
+  <!-- ROOT PORTAL NAVIGATION CARDS -->
+  <section class="card">
+    <div class="card-title">
+      <span class="shimmer-text"><i class="fa-solid fa-compass"></i> COURIER PORTALS (ROOT DIRECTORY)</span>
+      <span style="font-size:0.62rem;color:var(--gray);text-transform:none">Direct root page routing</span>
+    </div>
+    <div class="grid-3">
+      <div class="portal-tile">
+        <div>
+          <span class="badge"><i class="fa-solid fa-motorcycle"></i> RIDER SHEET</span>
+          <div style="font-size:0.78rem;font-weight:800;margin-top:8px">RIDER DELIVERY PORTAL</div>
+          <p style="font-size:0.68rem;color:var(--gray);text-transform:none;margin-top:4px">Receive parcels, urgent QR alerts, delivery &amp; commission.</p>
+        </div>
+        <button type="button" class="btn-gold" onclick="navigateProtectedRole('rider', './rider.html')">OPEN RIDER.HTML</button>
       </div>
-      <div class="stat-tile">
-        <span>IN MY CUSTODY</span>
-        <span class="num" id="stCustodyCount">0</span>
-      </div>
-      <div class="stat-tile">
-        <span>DELIVERED</span>
-        <span class="num" id="stDeliveredCount" style="color:#4ade80">0</span>
-      </div>
-      <div class="stat-tile">
-        <span>LOCKED COMMISSION</span>
-        <span class="num" id="stCommissionVal" style="color:#fcf6ba">৳0</span>
-      </div>
-    </section>
 
-    <!-- QUICK SCAN / RECEIVE BY CODE -->
-    <section class="soft-card">
-      <div class="card-title">
-        <span class="shimmer-text"><i class="fa-solid fa-qrcode"></i> RECEIVE OR SCAN TRACKING CODE</span>
-        <button type="button" class="btn-gold" onclick="openQrScannerModal()">
-          <i class="fa-solid fa-camera"></i> OPEN QR SCANNER
-        </button>
+      <div class="portal-tile">
+        <div>
+          <span class="badge"><i class="fa-solid fa-user-tie"></i> MANAGER SHEET</span>
+          <div style="font-size:0.78rem;font-weight:800;margin-top:8px">HUB MANAGER PORTAL</div>
+          <p style="font-size:0.68rem;color:var(--gray);text-transform:none;margin-top:4px">Hub custody, rider/driver assignment &amp; urgent notes.</p>
+        </div>
+        <button type="button" class="btn-gold" onclick="navigateProtectedRole('manager', './manager.html')">OPEN MANAGER.HTML</button>
       </div>
-      <form onsubmit="quickReceiveByCode(event)" class="form-grid">
-        <div class="form-group">
-          <label>TRACKING / QR CODE<span class="req-star">*</span></label>
-          <input type="text" id="scanTrackingInput" class="field" placeholder="e.g. RRX-2612-849201" required style="font-family:monospace;font-weight:800;text-transform:uppercase">
-        </div>
-        <div class="form-group">
-          <label>OPTIONAL NOTE</label>
-          <input type="text" id="scanNoteInput" class="field" placeholder="Received at hub / vehicle / rider">
-        </div>
-        <div class="form-group full">
-          <button type="submit" class="btn-gold" style="width:100%">
-            <i class="fa-solid fa-download"></i> RECEIVE PARCEL INTO MY CUSTODY
-          </button>
-        </div>
-      </form>
-    </section>
 
-    <!-- MANAGER QR-LINKED URGENT RIDER NOTE -->
-    <section id="managerUrgentSection" class="soft-card" style="display:none">
-      <div class="card-title">
-        <span class="shimmer-text"><i class="fa-solid fa-bolt"></i> MANAGER QR URGENT ALERT FOR RIDER</span>
-      </div>
-      <form onsubmit="sendManagerUrgentAlert(event)" class="form-grid">
-        <div class="form-group">
-          <label>PARCEL TRACKING CODE<span class="req-star">*</span></label>
-          <input type="text" id="urgCodeInput" class="field" placeholder="RRX-..." required style="font-family:monospace;text-transform:uppercase">
+      <div class="portal-tile">
+        <div>
+          <span class="badge"><i class="fa-solid fa-truck"></i> DRIVER SHEET</span>
+          <div style="font-size:0.78rem;font-weight:800;margin-top:8px">DRIVER &amp; TRUCK PORTAL</div>
+          <p style="font-size:0.68rem;color:var(--gray);text-transform:none;margin-top:4px">Inter-zone truck transport custody &amp; date-wise trip logs.</p>
         </div>
-        <div class="form-group">
-          <label>URGENT INSTRUCTION FOR RIDER<span class="req-star">*</span></label>
-          <input type="text" id="urgTextInput" class="field" placeholder="Seller requested fast delivery today..." required>
-        </div>
-        <div class="form-group full">
-          <button type="submit" class="btn-pink" style="width:100%">
-            <i class="fa-solid fa-triangle-exclamation"></i> SEND URGENT QR NOTE TO RIDER
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- PARCELS SHEET -->
-    <section class="soft-card">
-      <div class="card-title">
-        <span class="shimmer-text"><i class="fa-solid fa-list-check"></i> MY ACTIVE PARCEL SHEET</span>
-        <select id="handoverStaffSelect" class="select-field" style="width:auto;min-width:190px;padding:7px 11px;font-size:0.7rem">
-          <option value="">Select Rider / Driver for Handover</option>
-        </select>
+        <button type="button" class="btn-gold" onclick="navigateProtectedRole('driver', './driver.html')">OPEN DRIVER.HTML</button>
       </div>
-      <div id="custodyParcelsList" class="parcel-list">
-        <div style="text-align:center;color:var(--gray);padding:18px;font-size:0.74rem">No parcels in custody.</div>
-      </div>
-    </section>
-
-    <!-- DATE-WISE ORGANIZED MOVEMENT HISTORY -->
-    <section class="soft-card">
-      <div class="card-title">
-        <span class="shimmer-text"><i class="fa-solid fa-calendar-days"></i> DATE-WISE PARCEL ACTIVITY</span>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <input type="date" id="historyDateFilter" class="field" style="width:auto;padding:6px 10px;font-size:0.7rem" onchange="loadDateGroupedHistory()">
-          <button type="button" class="btn-soft" onclick="clearHistoryDateFilter()">ALL DATES</button>
-        </div>
-      </div>
-      <div id="dateGroupedHistoryList">
-        <div style="font-size:0.72rem;color:var(--gray);text-transform:none">Loading date-wise activity...</div>
-      </div>
-    </section>
-
-    <!-- NOTIFICATIONS -->
-    <section class="soft-card">
-      <div class="card-title">
-        <span class="shimmer-text"><i class="fa-solid fa-bell"></i> RECENT NOTIFICATIONS</span>
-      </div>
-      <div id="staffNotificationsList" class="notif-list">
-        <div style="font-size:0.72rem;color:var(--gray);text-transform:none">No notifications yet.</div>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </div>
 
-<!-- INLINE CAMERA / PHOTO QR SCANNER MODAL -->
-<div id="qrScannerModal" class="scanner-backdrop">
-  <div class="scanner-box">
-    <div class="card-title" style="margin-bottom:0;padding-bottom:8px">
-      <span class="shimmer-text"><i class="fa-solid fa-camera"></i> SCAN PARCEL QR CODE</span>
-      <button type="button" class="btn-soft" onclick="closeQrScannerModal()"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <video id="qrCameraVideo" playsinline muted></video>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between">
-      <label class="btn-soft" style="cursor:pointer;margin:0">
-        <i class="fa-solid fa-image"></i> SCAN FROM PHOTO
-        <input type="file" accept="image/*" style="display:none" onchange="scanQrFromImageFile(event)">
-      </label>
-      <span id="scannerStatusText" style="font-size:0.66rem;color:#fcf6ba;text-transform:none;align-self:center">Point camera at QR code</span>
-    </div>
-  </div>
-</div>
-
-<div id="toastBar" class="toast-bar"></div>
+<div id="toast" class="toast"></div>
 
 <script>
-const STAFF_TOKEN_KEY = 'rorraxy_staff_session_token';
-const STAFF_USER_KEY = 'rorraxy_staff_user';
+const GATE_STATE_KEY = 'rorraxy_staff_gate_verified';
+let gateState = null;
 
-let staffToken = localStorage.getItem(STAFF_TOKEN_KEY) || '';
-let staffUser = null;
-let selectedLoginRole = 'rider';
-let custodyShipments = [];
-let staffDirectory = [];
-let scannerStream = null;
-let scannerRafId = null;
-
+/**
+ * Resolves API base origin safely.
+ */
 function getApiBase() {
-  const origin = window.location.origin;
-  if (!origin || origin === 'null' || window.location.protocol === 'file:' || window.location.protocol === 'blob:') {
-    return 'https://rorraxy.com';
+  const o = window.location.origin;
+  return (!o || o === 'null' || window.location.protocol === 'file:' || window.location.protocol === 'blob:') ? 'https://rorraxy.com' : o;
+}
+
+/**
+ * Displays a non-blocking notification toast.
+ */
+function toast(msg, ok = true) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color:${ok ? '#4ade80' : '#ff2a85'}"></i> <span>${msg}</span>`;
+  el.classList.add('show');
+  clearTimeout(window._gt);
+  window._gt = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/**
+ * Sends JSON request to /api/courier/auth.
+ */
+async function gateApi(payload) {
+  try {
+    const res = await fetch(`${getApiBase()}/api/courier/auth`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      cache: 'no-store',
+    });
+    return await res.json();
+  } catch (err) {
+    return { success: false, error: err?.message || 'Network error.' };
   }
-  return origin;
 }
 
-function showToast(msg, ok = true) {
-  const bar = document.getElementById('toastBar');
-  bar.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color:${ok ? '#4ade80' : '#ff2a85'}"></i> <span>${msg}</span>`;
-  bar.classList.add('show');
-  clearTimeout(window._sToast);
-  window._sToast = setTimeout(() => bar.classList.remove('show'), 3000);
-}
-
-async function staffApi(path, options = {}) {
-  const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
-  if (staffToken) headers['Authorization'] = `Bearer ${staffToken}`;
-  const resp = await fetch(`${getApiBase()}${path}`, Object.assign({}, options, { headers, cache: 'no-store' }));
-  return resp.json();
-}
-
-function selectLoginRole(role, el) {
-  selectedLoginRole = role;
-  document.querySelectorAll('.role-chip').forEach((c) => c.classList.remove('active'));
-  if (el) el.classList.add('active');
-}
-
-async function requestStaffCode(ev) {
+/**
+ * Step 1: Validates internal staff permission code + role + email + mobile + Turnstile
+ * before dispatching the 6-digit verification code.
+ */
+async function requestInternalStaffGate(ev) {
   ev.preventDefault();
-  const email = document.getElementById('sEmail').value.trim().toLowerCase();
-  const mobile = document.getElementById('sMobile').value.trim();
-  const fullName = document.getElementById('sFullName').value.trim();
-  const zoneName = document.getElementById('sZone').value.trim();
+  const role = document.getElementById('gRole').value;
+  const inviteCode = document.getElementById('gInviteCode').value.trim();
+  const email = document.getElementById('gEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('gMobile').value.trim();
+  const fullName = document.getElementById('gName').value.trim();
+  const zoneName = document.getElementById('gZone').value.trim();
   const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || '';
 
-  const btn = document.getElementById('sSendBtn');
+  const btn = document.getElementById('gSendBtn');
   btn.disabled = true;
   try {
-    const res = await staffApi('/api/courier/auth', {
-      method: 'POST',
-      body: JSON.stringify({
-        action: 'request_code',
-        account_type: 'staff',
-        role: selectedLoginRole,
-        email,
-        mobile_number: mobile,
-        full_name: fullName,
-        zone_name: zoneName,
-        turnstile_token: turnstileToken,
-      }),
-    });
-    if (!res.success) {
-      showToast(res.error || 'Failed to send code.', false);
-      return;
-    }
-    document.getElementById('sVerifyTarget').innerText = `${email} (${mobile})`;
-    document.getElementById('staffRequestBox').style.display = 'none';
-    document.getElementById('staffVerifyBox').style.display = 'block';
-    showToast('6-digit verification code sent.', true);
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-function resetStaffLoginSteps() {
-  document.getElementById('staffVerifyBox').style.display = 'none';
-  document.getElementById('staffRequestBox').style.display = 'block';
-}
-
-async function verifyStaffCode(ev) {
-  ev.preventDefault();
-  const email = document.getElementById('sEmail').value.trim().toLowerCase();
-  const mobile = document.getElementById('sMobile').value.trim();
-  const code = document.getElementById('sCodeInput').value.trim();
-
-  const btn = document.getElementById('sVerifyBtn');
-  btn.disabled = true;
-  try {
-    const res = await staffApi('/api/courier/auth', {
-      method: 'POST',
-      body: JSON.stringify({ action: 'verify_code', email, mobile_number: mobile, code }),
-    });
-    if (!res.success || !res.session_token) {
-      showToast(res.error || 'Verification failed.', false);
-      return;
-    }
-    staffToken = res.session_token;
-    staffUser = {
-      account_id: res.account_id,
-      role: res.role,
+    const res = await gateApi({
+      action: 'request_code',
+      account_type: 'staff',
+      role,
+      lock_role: true,
+      staff_permission_code: inviteCode,
       email,
       mobile_number: mobile,
-      approval_status: res.approval_status,
-      profile: res.profile || null,
-    };
-    localStorage.setItem(STAFF_TOKEN_KEY, staffToken);
-    localStorage.setItem(STAFF_USER_KEY, JSON.stringify(staffUser));
-    showToast('Verified!', true);
-    await openStaffWorkspace();
+      full_name: fullName,
+      zone_name: zoneName,
+      turnstile_token: turnstileToken,
+    });
+    if (!res.success) {
+      toast(res.error || 'Permission code rejected.', false);
+      return;
+    }
+    document.getElementById('gTargetLabel').innerText = `${email} (${role.toUpperCase()})`;
+    document.getElementById('gateStep1').style.display = 'none';
+    document.getElementById('gateStep2').style.display = 'block';
+    toast('Permission accepted. 6-digit code sent.', true);
   } finally {
     btn.disabled = false;
   }
 }
 
-async function openStaffWorkspace() {
-  document.getElementById('staffLoginSection').style.display = 'none';
-  document.getElementById('staffWorkspace').style.display = 'flex';
-  document.getElementById('staffSessionBar').style.display = 'flex';
-
-  const roleUpper = (staffUser?.role || 'STAFF').toUpperCase();
-  document.getElementById('staffHeaderTitle').innerText = `${roleUpper} SHEET`;
-  document.getElementById('staffIdentityPill').innerText = `${roleUpper} • ${staffUser?.account_id || ''}`;
-  document.getElementById('stIdVal').innerText = staffUser?.account_id || '--';
-  document.getElementById('managerUrgentSection').style.display =
-    staffUser?.role === 'manager' || staffUser?.role === 'admin' ? 'block' : 'none';
-
-  await refreshStaffConsole();
+function backToGateStep1() {
+  document.getElementById('gateStep2').style.display = 'none';
+  document.getElementById('gateStep1').style.display = 'block';
 }
 
-async function refreshStaffConsole() {
-  const sess = await staffApi('/api/courier/auth?action=session');
-  if (!sess.success || !sess.authenticated) {
-    logoutStaff();
-    return;
-  }
-  staffUser = Object.assign({}, staffUser, sess.user);
+/**
+ * Step 2: Verifies 6-digit OTP and stores verified role permission grant for routing.
+ */
+async function verifyInternalStaffOtp(ev) {
+  ev.preventDefault();
+  const email = document.getElementById('gEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('gMobile').value.trim();
+  const code = document.getElementById('gOtpCode').value.trim();
+  const role = document.getElementById('gRole').value;
 
-  const [custodyRes, settleRes, staffListRes, notifRes] = await Promise.all([
-    staffApi('/api/courier/movement?sheet=custody'),
-    staffApi('/api/courier/movement?sheet=settlement'),
-    staffApi('/api/courier/auth?action=staff_list'),
-    staffApi('/api/courier/dispatch?action=notifications'),
-    loadDateGroupedHistory(),
-  ]);
-
-  custodyShipments = custodyRes.shipments || [];
-  document.getElementById('stCustodyCount').innerText = custodyShipments.length;
-  document.getElementById('stDeliveredCount').innerText = settleRes.delivered_count || 0;
-  document.getElementById('stCommissionVal').innerText = `৳${Number(settleRes.total_commission || 0).toFixed(0)}`;
-
-  staffDirectory = (staffListRes.staff || []).filter((s) => s.staff_id !== staffUser.account_id);
-  const sel = document.getElementById('handoverStaffSelect');
-  sel.innerHTML = '<option value="">Select Rider / Driver for Handover</option>' +
-    staffDirectory.map((s) => `<option value="${s.staff_id}">${s.full_name} (${s.role.toUpperCase()} • ${s.zone_name})</option>`).join('');
-
-  renderCustodyList();
-  renderNotifications(notifRes.notifications || []);
-}
-
-async function loadDateGroupedHistory() {
-  const dateVal = document.getElementById('historyDateFilter')?.value || '';
-  const q = dateVal ? `&date=${encodeURIComponent(dateVal)}` : '';
-  const res = await staffApi(`/api/courier/movement?sheet=history${q}`);
-  const logs = res.logs || [];
-  const wrap = document.getElementById('dateGroupedHistoryList');
-
-  if (!logs.length) {
-    wrap.innerHTML = '<div style="font-size:0.72rem;color:var(--gray);text-transform:none">No parcel activity found for this date selection.</div>';
-    return;
-  }
-
-  // Group logs by `log_date` (fallback to YYYY-MM-DD from `created_at`)
-  const grouped = new Map();
-  for (const entry of logs) {
-    const dayKey = entry.log_date || String(entry.created_at || '').slice(0, 10) || 'Unknown Date';
-    if (!grouped.has(dayKey)) grouped.set(dayKey, []);
-    grouped.get(dayKey).push(entry);
-  }
-
-  wrap.innerHTML = Array.from(grouped.entries()).map(([day, items]) => `
-    <div class="date-group-card">
-      <div class="date-group-header">
-        <span><i class="fa-regular fa-calendar"></i> ${day}</span>
-        <span class="badge badge-status">${items.length} ACTIONS</span>
-      </div>
-      ${items.map((it) => `
-        <div class="log-entry-line">
-          <div>
-            <strong style="font-family:monospace;color:#fcf6ba">${it.tracking_code}</strong>
-            • <span class="badge badge-route">${it.action_type}</span>
-            <span style="color:#d1d5db">${it.note || `${it.from_status || ''} → ${it.to_status}`}</span>
-          </div>
-          <span style="font-size:0.62rem;color:var(--gray)">${String(it.created_at || '').slice(11, 19)}</span>
-        </div>
-      `).join('')}
-    </div>
-  `).join('');
-}
-
-function clearHistoryDateFilter() {
-  const inp = document.getElementById('historyDateFilter');
-  if (inp) inp.value = '';
-  loadDateGroupedHistory();
-}
-
-async function openQrScannerModal() {
-  document.getElementById('qrScannerModal').classList.add('open');
-  const statusEl = document.getElementById('scannerStatusText');
-  const videoEl = document.getElementById('qrCameraVideo');
-
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    statusEl.innerText = 'Camera not available; use Scan From Photo or type code.';
-    return;
-  }
-
+  const btn = document.getElementById('gVerifyBtn');
+  btn.disabled = true;
   try {
-    scannerStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' } },
-      audio: false,
+    const res = await gateApi({
+      action: 'verify_code',
+      email,
+      mobile_number: mobile,
+      code,
     });
-    videoEl.srcObject = scannerStream;
-    await videoEl.play();
-
-    if ('BarcodeDetector' in window) {
-      const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128'] });
-      const tick = async () => {
-        if (!scannerStream || videoEl.readyState < 2) {
-          scannerRafId = requestAnimationFrame(tick);
-          return;
-        }
-        try {
-          const codes = await detector.detect(videoEl);
-          if (codes && codes.length > 0 && codes[0].rawValue) {
-            const detectedCode = String(codes[0].rawValue).trim().toUpperCase();
-            closeQrScannerModal();
-            document.getElementById('scanTrackingInput').value = detectedCode;
-            await runMovement(detectedCode, 'receive', false, 'Scanned via camera QR');
-            return;
-          }
-        } catch (_) {}
-        scannerRafId = requestAnimationFrame(tick);
-      };
-      scannerRafId = requestAnimationFrame(tick);
-    } else {
-      statusEl.innerText = 'Use "Scan From Photo" or enter code manually.';
-    }
-  } catch (_err) {
-    statusEl.innerText = 'Camera permission denied; use Photo or manual input.';
-  }
-}
-
-async function scanQrFromImageFile(ev) {
-  const file = ev.target.files?.[0];
-  if (!file) return;
-  if ('BarcodeDetector' in window) {
-    try {
-      const bitmap = await createImageBitmap(file);
-      const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128'] });
-      const codes = await detector.detect(bitmap);
-      if (codes && codes.length > 0 && codes[0].rawValue) {
-        const detectedCode = String(codes[0].rawValue).trim().toUpperCase();
-        closeQrScannerModal();
-        document.getElementById('scanTrackingInput').value = detectedCode;
-        await runMovement(detectedCode, 'receive', false, 'Scanned from QR image');
-        return;
-      }
-      showToast('No QR code detected in photo.', false);
-    } catch (_) {
-      showToast('Could not read QR from image.', false);
-    }
-  } else {
-    showToast('Photo QR detector not supported on this browser.', false);
-  }
-  ev.target.value = '';
-}
-
-function closeQrScannerModal() {
-  if (scannerRafId) {
-    cancelAnimationFrame(scannerRafId);
-    scannerRafId = null;
-  }
-  if (scannerStream) {
-    scannerStream.getTracks().forEach((t) => t.stop());
-    scannerStream = null;
-  }
-  const videoEl = document.getElementById('qrCameraVideo');
-  if (videoEl) videoEl.srcObject = null;
-  document.getElementById('qrScannerModal').classList.remove('open');
-}
-
-function renderCustodyList() {
-  const wrap = document.getElementById('custodyParcelsList');
-  if (!custodyShipments.length) {
-    wrap.innerHTML = '<div style="text-align:center;color:var(--gray);padding:18px;font-size:0.74rem">No parcels currently in custody.</div>';
-    return;
-  }
-
-  const role = staffUser?.role || 'rider';
-  wrap.innerHTML = custodyShipments.map((s) => {
-    const isUrgent = Number(s.is_urgent) === 1;
-    const cleanPhone = String(s.customer_phone || '').replace(/[^0-9+]/g, '');
-    return `
-      <div class="parcel-item ${isUrgent ? 'urgent-card' : ''}">
-        <div class="parcel-top">
-          <span class="parcel-code">${s.tracking_code}</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            ${isUrgent ? '<span class="badge badge-urgent"><i class="fa-solid fa-bolt"></i> URGENT</span>' : ''}
-            <span class="badge badge-route">${(s.route_type || 'local').toUpperCase()}</span>
-            <span class="badge badge-status">${s.current_status}</span>
-          </div>
-        </div>
-        ${isUrgent && s.urgent_note ? `<div class="urgent-banner"><strong>Manager Note:</strong> ${s.urgent_note}</div>` : ''}
-        <div class="parcel-meta">
-          <strong>${s.customer_name}</strong> • ${s.customer_phone}<br>
-          ${s.shipping_address} (${s.delivery_zone}) • <strong>COD: ৳${Number(s.cod_amount || 0).toFixed(0)}</strong>
-        </div>
-        <div class="parcel-actions">
-          ${cleanPhone ? `<a href="tel:${cleanPhone}" class="btn-soft"><i class="fa-solid fa-phone"></i> CALL</a>` : ''}
-          <button type="button" class="btn-soft" onclick="runMovement('${s.tracking_code}', 'receive')"><i class="fa-solid fa-inbox"></i> RECEIVE</button>
-          ${(role === 'manager' || role === 'admin') ? `<button type="button" class="btn-soft" onclick="handoverSelected('${s.tracking_code}')"><i class="fa-solid fa-share"></i> HANDOVER</button>` : ''}
-          ${(role === 'rider' || role === 'admin') ? `<button type="button" class="btn-gold" onclick="runMovement('${s.tracking_code}', 'mark_delivered')"><i class="fa-solid fa-check"></i> DELIVERED</button>` : ''}
-          <button type="button" class="btn-pink" onclick="runMovement('${s.tracking_code}', 'mark_return', ${role === 'manager' || role === 'admin'})"><i class="fa-solid fa-rotate-left"></i> ${role === 'manager' ? 'RETURN TO SELLER' : 'RETURN'}</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-async function quickReceiveByCode(ev) {
-  ev.preventDefault();
-  const code = document.getElementById('scanTrackingInput').value.trim().toUpperCase();
-  const note = document.getElementById('scanNoteInput').value.trim();
-  await runMovement(code, 'receive', false, note);
-  document.getElementById('scanTrackingInput').value = '';
-  document.getElementById('scanNoteInput').value = '';
-}
-
-async function handoverSelected(trackingCode) {
-  const targetId = document.getElementById('handoverStaffSelect').value;
-  if (!targetId) {
-    showToast('Select a Rider or Driver from the dropdown first.', false);
-    return;
-  }
-  const res = await staffApi('/api/courier/movement', {
-    method: 'POST',
-    body: JSON.stringify({ action: 'handover', tracking_code: trackingCode, target_staff_id: targetId }),
-  });
-  if (res.success) {
-    showToast(res.message || 'Handover recorded.', true);
-    await refreshStaffConsole();
-  } else {
-    showToast(res.error || 'Handover failed.', false);
-  }
-}
-
-async function runMovement(trackingCode, action, completeToSeller = false, note = '') {
-  const res = await staffApi('/api/courier/movement', {
-    method: 'POST',
-    body: JSON.stringify({
-      action,
-      tracking_code: trackingCode,
-      complete_to_seller: Boolean(completeToSeller),
-      note,
-    }),
-  });
-  if (res.success) {
-    showToast(res.message || 'Updated successfully.', true);
-    await refreshStaffConsole();
-  } else {
-    showToast(res.error || 'Action failed.', false);
-  }
-}
-
-async function sendManagerUrgentAlert(ev) {
-  ev.preventDefault();
-  const code = document.getElementById('urgCodeInput').value.trim().toUpperCase();
-  const text = document.getElementById('urgTextInput').value.trim();
-  const res = await staffApi('/api/courier/dispatch', {
-    method: 'POST',
-    body: JSON.stringify({
-      action: 'send_message',
-      tracking_code: code,
-      message_text: text,
-      is_urgent_alert: true,
-    }),
-  });
-  if (res.success) {
-    showToast(`Urgent QR alert sent for ${code}.`, true);
-    document.getElementById('urgCodeInput').value = '';
-    document.getElementById('urgTextInput').value = '';
-    await refreshStaffConsole();
-  } else {
-    showToast(res.error || 'Could not send urgent note.', false);
-  }
-}
-
-function renderNotifications(items) {
-  const wrap = document.getElementById('staffNotificationsList');
-  if (!items.length) {
-    wrap.innerHTML = '<div style="font-size:0.72rem;color:var(--gray);text-transform:none">No notifications yet.</div>';
-    return;
-  }
-  wrap.innerHTML = items.map((n) => `
-    <div class="notif-row">
-      <strong style="color:#fcf6ba">${n.title}</strong> • <span style="color:var(--gray);font-size:0.62rem">${n.created_at || ''}</span>
-      <div>${n.body}</div>
-    </div>
-  `).join('');
-}
-
-function logoutStaff() {
-  localStorage.removeItem(STAFF_TOKEN_KEY);
-  localStorage.removeItem(STAFF_USER_KEY);
-  staffToken = '';
-  staffUser = null;
-  document.getElementById('staffWorkspace').style.display = 'none';
-  document.getElementById('staffSessionBar').style.display = 'none';
-  document.getElementById('staffLoginSection').style.display = 'block';
-  resetStaffLoginSteps();
-}
-
-window.addEventListener('DOMContentLoaded', async () => {
-  const saved = localStorage.getItem(STAFF_USER_KEY);
-  if (saved) {
-    try { staffUser = JSON.parse(saved); } catch (_) {}
-  }
-  if (staffToken) {
-    const check = await staffApi('/api/courier/auth?action=session');
-    if (check.success && check.authenticated) {
-      staffUser = Object.assign({}, staffUser, check.user);
-      await openStaffWorkspace();
+    if (!res.success) {
+      toast(res.error || 'OTP verification failed.', false);
       return;
     }
-    logoutStaff();
+
+    gateState = {
+      role: res.role || role,
+      account_id: res.account_id || '',
+      email,
+      mobile,
+      verified_at: Date.now(),
+    };
+    localStorage.setItem(GATE_STATE_KEY, JSON.stringify(gateState));
+    applyGateBadge();
+    toast(`Permission verified for ${gateState.role.toUpperCase()}.`, true);
+  } finally {
+    btn.disabled = false;
   }
+}
+
+/**
+ * Updates UI badge when internal staff permission is verified.
+ */
+function applyGateBadge() {
+  const badge = document.getElementById('staffGateBadge');
+  const clrBtn = document.getElementById('clearGateBtn');
+  if (gateState && gateState.role) {
+    badge.className = 'badge badge-ok';
+    badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> VERIFIED: ${gateState.role.toUpperCase()} (${gateState.account_id || 'STAFF'})`;
+    clrBtn.style.display = 'inline-flex';
+  } else {
+    badge.className = 'badge badge-lock';
+    badge.innerHTML = '<i class="fa-solid fa-lock"></i> INTERNAL STAFF LOCKED';
+    clrBtn.style.display = 'none';
+  }
+}
+
+function clearInternalGate() {
+  localStorage.removeItem(GATE_STATE_KEY);
+  gateState = null;
+  applyGateBadge();
+  backToGateStep1();
+  toast('Internal staff gate locked.', true);
+}
+
+/**
+ * Routes user to the requested root role sheet if permission matches.
+ */
+function navigateProtectedRole(targetRole, href) {
+  if (!gateState || !gateState.role) {
+    toast(`Verify internal staff permission code for ${targetRole.toUpperCase()} first.`, false);
+    return;
+  }
+  if (gateState.role !== targetRole && gateState.role !== 'admin') {
+    toast(`Your verified permission is for ${gateState.role.toUpperCase()}, not ${targetRole.toUpperCase()}.`, false);
+    return;
+  }
+  window.location.href = href;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const raw = localStorage.getItem(GATE_STATE_KEY);
+  if (raw) {
+    try {
+      gateState = JSON.parse(raw);
+    } catch (_) {
+      gateState = null;
+    }
+  }
+  applyGateBadge();
 });
 </script>
 </body>
