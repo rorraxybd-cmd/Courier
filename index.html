@@ -1,1 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Courier Staff Sheet - Manager, Rider &amp; Driver</title>
+<link rel="icon" type="image/png" href="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root {
+  --bg: #000000;
+  --card: #08080e;
+  --gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+  --shimmer: linear-gradient(110deg, #bf953f 0%, #fcf6ba 20%, #b38728 40%, #fff8d6 50%, #aa771c 65%, #fcf6ba 85%, #bf953f 100%);
+  --gold-solid: #d4af37;
+  --pink: #ff2a85;
+  --pink-grad: linear-gradient(135deg, #ff2a85 0%, #ff479b 100%);
+  --white: #ffffff;
+  --gray: #9ca3af;
+  --font: 'Poppins', sans-serif;
+}
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #000000;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px 96px 14px;
+  text-transform: uppercase;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.shimmer-text, .gold-title {
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  background: #000000;
+  border-radius: 12px;
+}
+
+.soft-card {
+  background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%);
+  border-radius: 18px;
+  padding: 20px 16px;
+  width: 100%;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
+  animation: fadeIn 0.24s ease-out;
+}
+
+.card-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.role-chip {
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 14px;
+  padding: 13px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #d1d5db;
+  transition: all 0.2s ease;
+}
+
+.role-chip.active {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.2) 0%, rgba(255, 42, 133, 0.12) 100%);
+  color: #fcf6ba;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.req-star {
+  color: var(--pink);
+  margin-left: 2px;
+}
+
+.field, .select-field {
+  width: 100%;
+  background: #0e0e16;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 13px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-family: var(--font);
+  outline: none;
+  text-transform: none;
+}
+
+.field:focus, .select-field:focus {
+  background: #131320;
+  box-shadow: 0 0 0 1.5px rgba(212, 175, 55, 0.35);
+}
+
+.btn-gold {
+  background: var(--shimmer);
+  background-size: 220% auto;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 15px;
+  color: #000000;
+  font-weight: 800;
+  font-size: 0.7rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.btn-pink {
+  background: var(--pink-grad);
+  border: none;
+  border-radius: 12px;
+  padding: 9px 13px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.68rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.btn-soft {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 11px;
+  padding: 9px 13px;
+  color: #e5e7eb;
+  font-weight: 700;
+  font-size: 0.68rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn-soft:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: #fcf6ba;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+.stat-tile {
+  background: linear-gradient(155deg, #0e0e18 0%, #08080e 100%);
+  border-radius: 16px;
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+.stat-tile span:first-child {
+  font-size: 0.58rem;
+  color: var(--gray);
+  font-weight: 700;
+}
+
+.stat-tile .num {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.parcel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.parcel-item {
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.parcel-item.urgent-card {
+  background: linear-gradient(145deg, rgba(255, 42, 133, 0.12) 0%, rgba(212, 175, 55, 0.06) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.35);
+}
+
+.parcel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.parcel-code {
+  font-family: monospace;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fcf6ba;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.56rem;
+  font-weight: 800;
+}
+
+.badge-urgent { background: rgba(255, 42, 133, 0.22); color: #ff69a8; }
+.badge-status { background: rgba(212, 175, 55, 0.15); color: #fcf6ba; }
+.badge-route { background: rgba(74, 222, 128, 0.14); color: #4ade80; }
+
+.urgent-banner {
+  background: rgba(255, 42, 133, 0.14);
+  border-radius: 11px;
+  padding: 8px 11px;
+  font-size: 0.72rem;
+  color: #ffd1e6;
+  text-transform: none;
+}
+
+.parcel-meta {
+  font-size: 0.74rem;
+  color: #e5e7eb;
+  text-transform: none;
+  line-height: 1.45;
+}
+
+.parcel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.notif-row {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-transform: none;
+  font-size: 0.72rem;
+}
+
+.date-group-card {
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.date-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fcf6ba;
+}
+
+.log-entry-line {
+  font-size: 0.7rem;
+  color: #e5e7eb;
+  text-transform: none;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scanner-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(6px);
+  z-index: 9995;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.scanner-backdrop.open {
+  display: flex;
+}
+
+.scanner-box {
+  background: #090910;
+  border-radius: 18px;
+  padding: 18px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#qrCameraVideo {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 14px;
+  background: #000000;
+  object-fit: cover;
+}
+
+.toast-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0d0d16;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.24s ease;
+  z-index: 99999;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.toast-bar.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+</style>
+</head>
+<body>
+<div class="main-container">
+  <header class="top-bar">
+    <div class="brand-left">
+      <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png" alt="Rorraxy" class="brand-logo">
+      <div>
+        <h1 class="shimmer-text" style="font-size:1.12rem;letter-spacing:1px" id="staffHeaderTitle">COURIER STAFF SHEET</h1>
+        <p style="font-size:0.64rem;color:var(--gray);text-transform:none" id="staffHeaderSub">Manager, Rider &amp; Driver Custody &amp; Delivery Console</p>
+      </div>
+    </div>
+    <div id="staffSessionBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap">
+      <span id="staffIdentityPill" class="badge badge-status">STAFF</span>
+      <button type="button" class="btn-soft" onclick="refreshStaffConsole()"><i class="fa-solid fa-rotate"></i> REFRESH</button>
+      <button type="button" class="btn-soft" onclick="logoutStaff()"><i class="fa-solid fa-right-from-bracket"></i> LOGOUT</button>
+    </div>
+  </header>
+
+  <!-- TWO-STEP VERIFICATION LOGIN -->
+  <section id="staffLoginSection" class="soft-card">
+    <div class="card-title">
+      <span class="shimmer-text"><i class="fa-solid fa-user-shield"></i> STAFF VERIFICATION LOGIN</span>
+      <span style="font-size:0.62rem;color:var(--gray);text-transform:none">Email + Mobile + 6-Digit Code</span>
+    </div>
+
+    <div class="role-tabs">
+      <div class="role-chip active" data-role="rider" onclick="selectLoginRole('rider', this)"><i class="fa-solid fa-motorcycle"></i><br>RIDER</div>
+      <div class="role-chip" data-role="manager" onclick="selectLoginRole('manager', this)"><i class="fa-solid fa-user-tie"></i><br>MANAGER</div>
+      <div class="role-chip" data-role="driver" onclick="selectLoginRole('driver', this)"><i class="fa-solid fa-truck"></i><br>DRIVER / TRUCK</div>
+    </div>
+
+    <div id="staffRequestBox">
+      <form class="form-grid" onsubmit="requestStaffCode(event)">
+        <div class="form-group">
+          <label>EMAIL ADDRESS<span class="req-star">*</span></label>
+          <input type="email" id="sEmail" class="field" placeholder="staff@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>MOBILE NUMBER<span class="req-star">*</span></label>
+          <input type="tel" id="sMobile" class="field" placeholder="+8801700000000" required>
+        </div>
+        <div class="form-group">
+          <label>FULL NAME</label>
+          <input type="text" id="sFullName" class="field" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label>ZONE / HUB</label>
+          <input type="text" id="sZone" class="field" value="Rangpur" placeholder="Rangpur / Dhaka / etc.">
+        </div>
+        <div class="form-group full">
+          <div class="turnstile-wrap">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYVWyF9x23SfIId" data-theme="dark"></div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <button type="submit" id="sSendBtn" class="btn-gold" style="width:100%;padding:12px">
+            SEND 6-DIGIT CODE <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="staffVerifyBox" style="display:none;max-width:420px;margin:0 auto">
+      <p style="font-size:0.72rem;color:#d1d5db;text-transform:none;text-align:center;margin-bottom:10px">
+        Enter 6-digit code for <strong id="sVerifyTarget" style="color:#fcf6ba"></strong>
+      </p>
+      <form onsubmit="verifyStaffCode(event)" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" id="sCodeInput" class="field" maxlength="6" pattern="[0-9]*" inputmode="numeric" placeholder="000000" required style="text-align:center;letter-spacing:6px;font-size:1.15rem;font-weight:800">
+        <button type="submit" id="sVerifyBtn" class="btn-gold" style="width:100%;padding:12px">
+          VERIFY &amp; OPEN SHEET <i class="fa-solid fa-right-to-bracket"></i>
+        </button>
+        <button type="button" class="btn-soft" onclick="resetStaffLoginSteps()">BACK</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ACTIVE STAFF WORKSPACE -->
+  <div id="staffWorkspace" style="display:none;flex-direction:column;gap:14px">
+    <section class="stats-grid">
+      <div class="stat-tile">
+        <span>STAFF ID</span>
+        <span class="num gold-title" id="stIdVal" style="font-size:0.95rem">--</span>
+      </div>
+      <div class="stat-tile">
+        <span>IN MY CUSTODY</span>
+        <span class="num" id="stCustodyCount">0</span>
+      </div>
+      <div class="stat-tile">
+        <span>DELIVERED</span>
+        <span class="num" id="stDeliveredCount" style="color:#4ade80">0</span>
+      </div>
+      <div class="stat-tile">
+        <span>LOCKED COMMISSION</span>
+        <span class="num" id="stCommissionVal" style="color:#fcf6ba">৳0</span>
+      </div>
+    </section>
+
+    <!-- QUICK SCAN / RECEIVE BY CODE -->
+    <section class="soft-card">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-qrcode"></i> RECEIVE OR SCAN TRACKING CODE</span>
+        <button type="button" class="btn-gold" onclick="openQrScannerModal()">
+          <i class="fa-solid fa-camera"></i> OPEN QR SCANNER
+        </button>
+      </div>
+      <form onsubmit="quickReceiveByCode(event)" class="form-grid">
+        <div class="form-group">
+          <label>TRACKING / QR CODE<span class="req-star">*</span></label>
+          <input type="text" id="scanTrackingInput" class="field" placeholder="e.g. RRX-2612-849201" required style="font-family:monospace;font-weight:800;text-transform:uppercase">
+        </div>
+        <div class="form-group">
+          <label>OPTIONAL NOTE</label>
+          <input type="text" id="scanNoteInput" class="field" placeholder="Received at hub / vehicle / rider">
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn-gold" style="width:100%">
+            <i class="fa-solid fa-download"></i> RECEIVE PARCEL INTO MY CUSTODY
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- MANAGER QR-LINKED URGENT RIDER NOTE -->
+    <section id="managerUrgentSection" class="soft-card" style="display:none">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-bolt"></i> MANAGER QR URGENT ALERT FOR RIDER</span>
+      </div>
+      <form onsubmit="sendManagerUrgentAlert(event)" class="form-grid">
+        <div class="form-group">
+          <label>PARCEL TRACKING CODE<span class="req-star">*</span></label>
+          <input type="text" id="urgCodeInput" class="field" placeholder="RRX-..." required style="font-family:monospace;text-transform:uppercase">
+        </div>
+        <div class="form-group">
+          <label>URGENT INSTRUCTION FOR RIDER<span class="req-star">*</span></label>
+          <input type="text" id="urgTextInput" class="field" placeholder="Seller requested fast delivery today..." required>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn-pink" style="width:100%">
+            <i class="fa-solid fa-triangle-exclamation"></i> SEND URGENT QR NOTE TO RIDER
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PARCELS SHEET -->
+    <section class="soft-card">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-list-check"></i> MY ACTIVE PARCEL SHEET</span>
+        <select id="handoverStaffSelect" class="select-field" style="width:auto;min-width:190px;padding:7px 11px;font-size:0.7rem">
+          <option value="">Select Rider / Driver for Handover</option>
+        </select>
+      </div>
+      <div id="custodyParcelsList" class="parcel-list">
+        <div style="text-align:center;color:var(--gray);padding:18px;font-size:0.74rem">No parcels in custody.</div>
+      </div>
+    </section>
+
+    <!-- DATE-WISE ORGANIZED MOVEMENT HISTORY -->
+    <section class="soft-card">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-calendar-days"></i> DATE-WISE PARCEL ACTIVITY</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <input type="date" id="historyDateFilter" class="field" style="width:auto;padding:6px 10px;font-size:0.7rem" onchange="loadDateGroupedHistory()">
+          <button type="button" class="btn-soft" onclick="clearHistoryDateFilter()">ALL DATES</button>
+        </div>
+      </div>
+      <div id="dateGroupedHistoryList">
+        <div style="font-size:0.72rem;color:var(--gray);text-transform:none">Loading date-wise activity...</div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="soft-card">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-bell"></i> RECENT NOTIFICATIONS</span>
+      </div>
+      <div id="staffNotificationsList" class="notif-list">
+        <div style="font-size:0.72rem;color:var(--gray);text-transform:none">No notifications yet.</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- INLINE CAMERA / PHOTO QR SCANNER MODAL -->
+<div id="qrScannerModal" class="scanner-backdrop">
+  <div class="scanner-box">
+    <div class="card-title" style="margin-bottom:0;padding-bottom:8px">
+      <span class="shimmer-text"><i class="fa-solid fa-camera"></i> SCAN PARCEL QR CODE</span>
+      <button type="button" class="btn-soft" onclick="closeQrScannerModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <video id="qrCameraVideo" playsinline muted></video>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between">
+      <label class="btn-soft" style="cursor:pointer;margin:0">
+        <i class="fa-solid fa-image"></i> SCAN FROM PHOTO
+        <input type="file" accept="image/*" style="display:none" onchange="scanQrFromImageFile(event)">
+      </label>
+      <span id="scannerStatusText" style="font-size:0.66rem;color:#fcf6ba;text-transform:none;align-self:center">Point camera at QR code</span>
+    </div>
+  </div>
+</div>
+
+<div id="toastBar" class="toast-bar"></div>
+
+<script>
+const STAFF_TOKEN_KEY = 'rorraxy_staff_session_token';
+const STAFF_USER_KEY = 'rorraxy_staff_user';
+
+let staffToken = localStorage.getItem(STAFF_TOKEN_KEY) || '';
+let staffUser = null;
+let selectedLoginRole = 'rider';
+let custodyShipments = [];
+let staffDirectory = [];
+let scannerStream = null;
+let scannerRafId = null;
+
+function getApiBase() {
+  const origin = window.location.origin;
+  if (!origin || origin === 'null' || window.location.protocol === 'file:' || window.location.protocol === 'blob:') {
+    return 'https://rorraxy.com';
+  }
+  return origin;
+}
+
+function showToast(msg, ok = true) {
+  const bar = document.getElementById('toastBar');
+  bar.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color:${ok ? '#4ade80' : '#ff2a85'}"></i> <span>${msg}</span>`;
+  bar.classList.add('show');
+  clearTimeout(window._sToast);
+  window._sToast = setTimeout(() => bar.classList.remove('show'), 3000);
+}
+
+async function staffApi(path, options = {}) {
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+  if (staffToken) headers['Authorization'] = `Bearer ${staffToken}`;
+  const resp = await fetch(`${getApiBase()}${path}`, Object.assign({}, options, { headers, cache: 'no-store' }));
+  return resp.json();
+}
+
+function selectLoginRole(role, el) {
+  selectedLoginRole = role;
+  document.querySelectorAll('.role-chip').forEach((c) => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+async function requestStaffCode(ev) {
+  ev.preventDefault();
+  const email = document.getElementById('sEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('sMobile').value.trim();
+  const fullName = document.getElementById('sFullName').value.trim();
+  const zoneName = document.getElementById('sZone').value.trim();
+  const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || '';
+
+  const btn = document.getElementById('sSendBtn');
+  btn.disabled = true;
+  try {
+    const res = await staffApi('/api/courier/auth', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'request_code',
+        account_type: 'staff',
+        role: selectedLoginRole,
+        email,
+        mobile_number: mobile,
+        full_name: fullName,
+        zone_name: zoneName,
+        turnstile_token: turnstileToken,
+      }),
+    });
+    if (!res.success) {
+      showToast(res.error || 'Failed to send code.', false);
+      return;
+    }
+    document.getElementById('sVerifyTarget').innerText = `${email} (${mobile})`;
+    document.getElementById('staffRequestBox').style.display = 'none';
+    document.getElementById('staffVerifyBox').style.display = 'block';
+    showToast('6-digit verification code sent.', true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function resetStaffLoginSteps() {
+  document.getElementById('staffVerifyBox').style.display = 'none';
+  document.getElementById('staffRequestBox').style.display = 'block';
+}
+
+async function verifyStaffCode(ev) {
+  ev.preventDefault();
+  const email = document.getElementById('sEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('sMobile').value.trim();
+  const code = document.getElementById('sCodeInput').value.trim();
+
+  const btn = document.getElementById('sVerifyBtn');
+  btn.disabled = true;
+  try {
+    const res = await staffApi('/api/courier/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'verify_code', email, mobile_number: mobile, code }),
+    });
+    if (!res.success || !res.session_token) {
+      showToast(res.error || 'Verification failed.', false);
+      return;
+    }
+    staffToken = res.session_token;
+    staffUser = {
+      account_id: res.account_id,
+      role: res.role,
+      email,
+      mobile_number: mobile,
+      approval_status: res.approval_status,
+      profile: res.profile || null,
+    };
+    localStorage.setItem(STAFF_TOKEN_KEY, staffToken);
+    localStorage.setItem(STAFF_USER_KEY, JSON.stringify(staffUser));
+    showToast('Verified!', true);
+    await openStaffWorkspace();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function openStaffWorkspace() {
+  document.getElementById('staffLoginSection').style.display = 'none';
+  document.getElementById('staffWorkspace').style.display = 'flex';
+  document.getElementById('staffSessionBar').style.display = 'flex';
+
+  const roleUpper = (staffUser?.role || 'STAFF').toUpperCase();
+  document.getElementById('staffHeaderTitle').innerText = `${roleUpper} SHEET`;
+  document.getElementById('staffIdentityPill').innerText = `${roleUpper} • ${staffUser?.account_id || ''}`;
+  document.getElementById('stIdVal').innerText = staffUser?.account_id || '--';
+  document.getElementById('managerUrgentSection').style.display =
+    staffUser?.role === 'manager' || staffUser?.role === 'admin' ? 'block' : 'none';
+
+  await refreshStaffConsole();
+}
+
+async function refreshStaffConsole() {
+  const sess = await staffApi('/api/courier/auth?action=session');
+  if (!sess.success || !sess.authenticated) {
+    logoutStaff();
+    return;
+  }
+  staffUser = Object.assign({}, staffUser, sess.user);
+
+  const [custodyRes, settleRes, staffListRes, notifRes] = await Promise.all([
+    staffApi('/api/courier/movement?sheet=custody'),
+    staffApi('/api/courier/movement?sheet=settlement'),
+    staffApi('/api/courier/auth?action=staff_list'),
+    staffApi('/api/courier/dispatch?action=notifications'),
+    loadDateGroupedHistory(),
+  ]);
+
+  custodyShipments = custodyRes.shipments || [];
+  document.getElementById('stCustodyCount').innerText = custodyShipments.length;
+  document.getElementById('stDeliveredCount').innerText = settleRes.delivered_count || 0;
+  document.getElementById('stCommissionVal').innerText = `৳${Number(settleRes.total_commission || 0).toFixed(0)}`;
+
+  staffDirectory = (staffListRes.staff || []).filter((s) => s.staff_id !== staffUser.account_id);
+  const sel = document.getElementById('handoverStaffSelect');
+  sel.innerHTML = '<option value="">Select Rider / Driver for Handover</option>' +
+    staffDirectory.map((s) => `<option value="${s.staff_id}">${s.full_name} (${s.role.toUpperCase()} • ${s.zone_name})</option>`).join('');
+
+  renderCustodyList();
+  renderNotifications(notifRes.notifications || []);
+}
+
+async function loadDateGroupedHistory() {
+  const dateVal = document.getElementById('historyDateFilter')?.value || '';
+  const q = dateVal ? `&date=${encodeURIComponent(dateVal)}` : '';
+  const res = await staffApi(`/api/courier/movement?sheet=history${q}`);
+  const logs = res.logs || [];
+  const wrap = document.getElementById('dateGroupedHistoryList');
+
+  if (!logs.length) {
+    wrap.innerHTML = '<div style="font-size:0.72rem;color:var(--gray);text-transform:none">No parcel activity found for this date selection.</div>';
+    return;
+  }
+
+  // Group logs by `log_date` (fallback to YYYY-MM-DD from `created_at`)
+  const grouped = new Map();
+  for (const entry of logs) {
+    const dayKey = entry.log_date || String(entry.created_at || '').slice(0, 10) || 'Unknown Date';
+    if (!grouped.has(dayKey)) grouped.set(dayKey, []);
+    grouped.get(dayKey).push(entry);
+  }
+
+  wrap.innerHTML = Array.from(grouped.entries()).map(([day, items]) => `
+    <div class="date-group-card">
+      <div class="date-group-header">
+        <span><i class="fa-regular fa-calendar"></i> ${day}</span>
+        <span class="badge badge-status">${items.length} ACTIONS</span>
+      </div>
+      ${items.map((it) => `
+        <div class="log-entry-line">
+          <div>
+            <strong style="font-family:monospace;color:#fcf6ba">${it.tracking_code}</strong>
+            • <span class="badge badge-route">${it.action_type}</span>
+            <span style="color:#d1d5db">${it.note || `${it.from_status || ''} → ${it.to_status}`}</span>
+          </div>
+          <span style="font-size:0.62rem;color:var(--gray)">${String(it.created_at || '').slice(11, 19)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function clearHistoryDateFilter() {
+  const inp = document.getElementById('historyDateFilter');
+  if (inp) inp.value = '';
+  loadDateGroupedHistory();
+}
+
+async function openQrScannerModal() {
+  document.getElementById('qrScannerModal').classList.add('open');
+  const statusEl = document.getElementById('scannerStatusText');
+  const videoEl = document.getElementById('qrCameraVideo');
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    statusEl.innerText = 'Camera not available; use Scan From Photo or type code.';
+    return;
+  }
+
+  try {
+    scannerStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' } },
+      audio: false,
+    });
+    videoEl.srcObject = scannerStream;
+    await videoEl.play();
+
+    if ('BarcodeDetector' in window) {
+      const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128'] });
+      const tick = async () => {
+        if (!scannerStream || videoEl.readyState < 2) {
+          scannerRafId = requestAnimationFrame(tick);
+          return;
+        }
+        try {
+          const codes = await detector.detect(videoEl);
+          if (codes && codes.length > 0 && codes[0].rawValue) {
+            const detectedCode = String(codes[0].rawValue).trim().toUpperCase();
+            closeQrScannerModal();
+            document.getElementById('scanTrackingInput').value = detectedCode;
+            await runMovement(detectedCode, 'receive', false, 'Scanned via camera QR');
+            return;
+          }
+        } catch (_) {}
+        scannerRafId = requestAnimationFrame(tick);
+      };
+      scannerRafId = requestAnimationFrame(tick);
+    } else {
+      statusEl.innerText = 'Use "Scan From Photo" or enter code manually.';
+    }
+  } catch (_err) {
+    statusEl.innerText = 'Camera permission denied; use Photo or manual input.';
+  }
+}
+
+async function scanQrFromImageFile(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  if ('BarcodeDetector' in window) {
+    try {
+      const bitmap = await createImageBitmap(file);
+      const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128'] });
+      const codes = await detector.detect(bitmap);
+      if (codes && codes.length > 0 && codes[0].rawValue) {
+        const detectedCode = String(codes[0].rawValue).trim().toUpperCase();
+        closeQrScannerModal();
+        document.getElementById('scanTrackingInput').value = detectedCode;
+        await runMovement(detectedCode, 'receive', false, 'Scanned from QR image');
+        return;
+      }
+      showToast('No QR code detected in photo.', false);
+    } catch (_) {
+      showToast('Could not read QR from image.', false);
+    }
+  } else {
+    showToast('Photo QR detector not supported on this browser.', false);
+  }
+  ev.target.value = '';
+}
+
+function closeQrScannerModal() {
+  if (scannerRafId) {
+    cancelAnimationFrame(scannerRafId);
+    scannerRafId = null;
+  }
+  if (scannerStream) {
+    scannerStream.getTracks().forEach((t) => t.stop());
+    scannerStream = null;
+  }
+  const videoEl = document.getElementById('qrCameraVideo');
+  if (videoEl) videoEl.srcObject = null;
+  document.getElementById('qrScannerModal').classList.remove('open');
+}
+
+function renderCustodyList() {
+  const wrap = document.getElementById('custodyParcelsList');
+  if (!custodyShipments.length) {
+    wrap.innerHTML = '<div style="text-align:center;color:var(--gray);padding:18px;font-size:0.74rem">No parcels currently in custody.</div>';
+    return;
+  }
+
+  const role = staffUser?.role || 'rider';
+  wrap.innerHTML = custodyShipments.map((s) => {
+    const isUrgent = Number(s.is_urgent) === 1;
+    const cleanPhone = String(s.customer_phone || '').replace(/[^0-9+]/g, '');
+    return `
+      <div class="parcel-item ${isUrgent ? 'urgent-card' : ''}">
+        <div class="parcel-top">
+          <span class="parcel-code">${s.tracking_code}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${isUrgent ? '<span class="badge badge-urgent"><i class="fa-solid fa-bolt"></i> URGENT</span>' : ''}
+            <span class="badge badge-route">${(s.route_type || 'local').toUpperCase()}</span>
+            <span class="badge badge-status">${s.current_status}</span>
+          </div>
+        </div>
+        ${isUrgent && s.urgent_note ? `<div class="urgent-banner"><strong>Manager Note:</strong> ${s.urgent_note}</div>` : ''}
+        <div class="parcel-meta">
+          <strong>${s.customer_name}</strong> • ${s.customer_phone}<br>
+          ${s.shipping_address} (${s.delivery_zone}) • <strong>COD: ৳${Number(s.cod_amount || 0).toFixed(0)}</strong>
+        </div>
+        <div class="parcel-actions">
+          ${cleanPhone ? `<a href="tel:${cleanPhone}" class="btn-soft"><i class="fa-solid fa-phone"></i> CALL</a>` : ''}
+          <button type="button" class="btn-soft" onclick="runMovement('${s.tracking_code}', 'receive')"><i class="fa-solid fa-inbox"></i> RECEIVE</button>
+          ${(role === 'manager' || role === 'admin') ? `<button type="button" class="btn-soft" onclick="handoverSelected('${s.tracking_code}')"><i class="fa-solid fa-share"></i> HANDOVER</button>` : ''}
+          ${(role === 'rider' || role === 'admin') ? `<button type="button" class="btn-gold" onclick="runMovement('${s.tracking_code}', 'mark_delivered')"><i class="fa-solid fa-check"></i> DELIVERED</button>` : ''}
+          <button type="button" class="btn-pink" onclick="runMovement('${s.tracking_code}', 'mark_return', ${role === 'manager' || role === 'admin'})"><i class="fa-solid fa-rotate-left"></i> ${role === 'manager' ? 'RETURN TO SELLER' : 'RETURN'}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function quickReceiveByCode(ev) {
+  ev.preventDefault();
+  const code = document.getElementById('scanTrackingInput').value.trim().toUpperCase();
+  const note = document.getElementById('scanNoteInput').value.trim();
+  await runMovement(code, 'receive', false, note);
+  document.getElementById('scanTrackingInput').value = '';
+  document.getElementById('scanNoteInput').value = '';
+}
+
+async function handoverSelected(trackingCode) {
+  const targetId = document.getElementById('handoverStaffSelect').value;
+  if (!targetId) {
+    showToast('Select a Rider or Driver from the dropdown first.', false);
+    return;
+  }
+  const res = await staffApi('/api/courier/movement', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'handover', tracking_code: trackingCode, target_staff_id: targetId }),
+  });
+  if (res.success) {
+    showToast(res.message || 'Handover recorded.', true);
+    await refreshStaffConsole();
+  } else {
+    showToast(res.error || 'Handover failed.', false);
+  }
+}
+
+async function runMovement(trackingCode, action, completeToSeller = false, note = '') {
+  const res = await staffApi('/api/courier/movement', {
+    method: 'POST',
+    body: JSON.stringify({
+      action,
+      tracking_code: trackingCode,
+      complete_to_seller: Boolean(completeToSeller),
+      note,
+    }),
+  });
+  if (res.success) {
+    showToast(res.message || 'Updated successfully.', true);
+    await refreshStaffConsole();
+  } else {
+    showToast(res.error || 'Action failed.', false);
+  }
+}
+
+async function sendManagerUrgentAlert(ev) {
+  ev.preventDefault();
+  const code = document.getElementById('urgCodeInput').value.trim().toUpperCase();
+  const text = document.getElementById('urgTextInput').value.trim();
+  const res = await staffApi('/api/courier/dispatch', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: 'send_message',
+      tracking_code: code,
+      message_text: text,
+      is_urgent_alert: true,
+    }),
+  });
+  if (res.success) {
+    showToast(`Urgent QR alert sent for ${code}.`, true);
+    document.getElementById('urgCodeInput').value = '';
+    document.getElementById('urgTextInput').value = '';
+    await refreshStaffConsole();
+  } else {
+    showToast(res.error || 'Could not send urgent note.', false);
+  }
+}
+
+function renderNotifications(items) {
+  const wrap = document.getElementById('staffNotificationsList');
+  if (!items.length) {
+    wrap.innerHTML = '<div style="font-size:0.72rem;color:var(--gray);text-transform:none">No notifications yet.</div>';
+    return;
+  }
+  wrap.innerHTML = items.map((n) => `
+    <div class="notif-row">
+      <strong style="color:#fcf6ba">${n.title}</strong> • <span style="color:var(--gray);font-size:0.62rem">${n.created_at || ''}</span>
+      <div>${n.body}</div>
+    </div>
+  `).join('');
+}
+
+function logoutStaff() {
+  localStorage.removeItem(STAFF_TOKEN_KEY);
+  localStorage.removeItem(STAFF_USER_KEY);
+  staffToken = '';
+  staffUser = null;
+  document.getElementById('staffWorkspace').style.display = 'none';
+  document.getElementById('staffSessionBar').style.display = 'none';
+  document.getElementById('staffLoginSection').style.display = 'block';
+  resetStaffLoginSteps();
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const saved = localStorage.getItem(STAFF_USER_KEY);
+  if (saved) {
+    try { staffUser = JSON.parse(saved); } catch (_) {}
+  }
+  if (staffToken) {
+    const check = await staffApi('/api/courier/auth?action=session');
+    if (check.success && check.authenticated) {
+      staffUser = Object.assign({}, staffUser, check.user);
+      await openStaffWorkspace();
+      return;
+    }
+    logoutStaff();
+  }
+});
+</script>
+</body>
+</html>
