@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Hub Manager Sheet - Rorraxy Courier</title>
+<link rel="icon" type="image/png" href="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root {
+  --bg: #000000;
+  --gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+  --shimmer: linear-gradient(110deg, #bf953f 0%, #fcf6ba 20%, #b38728 40%, #fff8d6 50%, #aa771c 65%, #fcf6ba 85%, #bf953f 100%);
+  --pink: #ff2a85;
+  --pink-grad: linear-gradient(135deg, #ff2a85 0%, #ff479b 100%);
+  --white: #ffffff;
+  --gray: #9ca3af;
+  --font: 'Poppins', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; min-height: 100vh; overflow-x: hidden; background: #000; color: var(--white); font-family: var(--font); font-size: 14px; }
+body { display: flex; flex-direction: column; align-items: center; padding: 18px 14px 96px; text-transform: uppercase; }
+.wrap { width: 100%; max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+@keyframes goldShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.shimmer-text, .gold-title { font-weight: 800; background: var(--shimmer); background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: goldShimmer 4s ease-in-out infinite; }
+.top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 12px; }
+.card { background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%); border-radius: 18px; padding: 20px 16px; width: 100%; box-shadow: 0 10px 32px rgba(0,0,0,0.65); }
+.card-title { font-size: 0.82rem; font-weight: 800; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.stat-box { background: linear-gradient(155deg, #0e0e18 0%, #08080e 100%); border-radius: 16px; padding: 14px 12px; display: flex; flex-direction: column; gap: 5px; }
+.stat-box span:first-child { font-size: 0.58rem; color: var(--gray); font-weight: 700; }
+.stat-box .num { font-size: 1.2rem; font-weight: 800; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; gap: 10px; } }
+.field-wrap { display: flex; flex-direction: column; gap: 5px; }
+.field-wrap.full { grid-column: 1 / -1; }
+.field-wrap label { font-size: 0.64rem; font-weight: 700; color: #e5e7eb; }
+.input, .select { width: 100%; background: #0e0e16; border: none; border-radius: 12px; padding: 11px 13px; color: #fff; font-size: 0.78rem; font-family: var(--font); outline: none; text-transform: none; }
+.btn-gold { background: var(--shimmer); background-size: 220% auto; animation: goldShimmer 3.5s ease-in-out infinite; border: none; border-radius: 12px; padding: 10px 14px; color: #000; font-weight: 800; font-size: 0.68rem; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; }
+.btn-pink { background: var(--pink-grad); border: none; border-radius: 12px; padding: 9px 13px; color: #fff; font-weight: 800; font-size: 0.68rem; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; }
+.btn-soft { background: rgba(255,255,255,0.05); border: none; border-radius: 11px; padding: 8px 12px; color: #e5e7eb; font-weight: 700; font-size: 0.66rem; font-family: var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; }
+.parcel-list { display: flex; flex-direction: column; gap: 10px; }
+.parcel-row { background: rgba(255,255,255,0.025); border-radius: 15px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 0.56rem; font-weight: 800; background: rgba(212,175,55,0.15); color: #fcf6ba; }
+.date-block { background: rgba(255,255,255,0.025); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.date-head { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 800; color: #fcf6ba; margin-bottom: 6px; }
+.log-line { font-size: 0.7rem; color: #e5e7eb; text-transform: none; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0d0d16; color: #fff; padding: 11px 18px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; text-transform: none; opacity: 0; pointer-events: none; transition: all 0.24s ease; z-index: 99999; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.turnstile-wrap { display: flex; justify-content: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top-bar">
+    <div class="brand">
+      <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png" alt="Rorraxy" onerror="this.src='https://placehold.co/48x48/08080e/d4af37?text=MGR'">
+      <div>
+        <h1 class="shimmer-text" style="font-size:1.1rem">MANAGER HUB SHEET</h1>
+        <p style="font-size:0.62rem;color:var(--gray);text-transform:none">Dedicated Hub Manager Portal • Admin Approved Only</p>
+      </div>
+    </div>
+    <div id="mgrSessionBar" style="display:none;align-items:center;gap:8px">
+      <span id="mgrPill" class="badge">MANAGER</span>
+      <button type="button" class="btn-soft" onclick="refreshManager()"><i class="fa-solid fa-rotate"></i> SYNC</button>
+      <button type="button" class="btn-soft" onclick="logoutManager()"><i class="fa-solid fa-right-from-bracket"></i> LOGOUT</button>
+    </div>
+  </header>
+
+  <section id="mgrAuthCard" class="card">
+    <div class="card-title">
+      <span class="shimmer-text"><i class="fa-solid fa-user-tie"></i> MANAGER VERIFICATION LOGIN</span>
+      <span style="font-size:0.62rem;color:#facc15;text-transform:none">Requires Admin Approval</span>
+    </div>
+    <div id="mgrStep1">
+      <form class="grid-2" onsubmit="requestManagerOtp(event)">
+        <div class="field-wrap">
+          <label>MANAGER EMAIL</label>
+          <input type="email" id="mEmail" class="input" required placeholder="manager@example.com">
+        </div>
+        <div class="field-wrap">
+          <label>MOBILE NUMBER</label>
+          <input type="tel" id="mMobile" class="input" required placeholder="+8801700000000">
+        </div>
+        <div class="field-wrap">
+          <label>FULL NAME</label>
+          <input type="text" id="mName" class="input" placeholder="Manager Name">
+        </div>
+        <div class="field-wrap">
+          <label>HUB / ZONE</label>
+          <input type="text" id="mZone" class="input" value="Rangpur">
+        </div>
+        <div class="field-wrap full">
+          <div class="turnstile-wrap">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYVWyF9x23SfIId" data-theme="dark"></div>
+          </div>
+        </div>
+        <div class="field-wrap full">
+          <button type="submit" id="mSendBtn" class="btn-gold" style="width:100%;padding:12px">REQUEST MANAGER ACCESS CODE</button>
+        </div>
+      </form>
+    </div>
+    <div id="mgrStep2" style="display:none;max-width:400px;margin:0 auto">
+      <form onsubmit="verifyManagerOtp(event)" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" id="mCode" class="input" maxlength="6" pattern="[0-9]*" inputmode="numeric" placeholder="000000" required style="text-align:center;letter-spacing:6px;font-size:1.1rem;font-weight:800">
+        <button type="submit" class="btn-gold" style="width:100%;padding:12px">VERIFY &amp; OPEN MANAGER SHEET</button>
+        <button type="button" class="btn-soft" onclick="showStep1()">BACK</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="mgrWorkspace" style="display:none;flex-direction:column;gap:14px">
+    <section class="stats-grid">
+      <div class="stat-box"><span>MANAGER ID</span><span class="num gold-title" id="mIdDisp" style="font-size:0.9rem">--</span></div>
+      <div class="stat-box"><span>HUB PARCELS</span><span class="num" id="mParcelCnt">0</span></div>
+      <div class="stat-box"><span>DELIVERED</span><span class="num" id="mDelivCnt" style="color:#4ade80">0</span></div>
+      <div class="stat-box"><span>LOCKED COMMISSION</span><span class="num" id="mCommDisp" style="color:#fcf6ba">৳0</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span class="shimmer-text"><i class="fa-solid fa-bolt"></i> SEND URGENT QR INSTRUCTION TO RIDER</span></div>
+      <form onsubmit="sendUrgentNote(event)" class="grid-2">
+        <div class="field-wrap">
+          <label>TRACKING CODE</label>
+          <input type="text" id="uCode" class="input" required placeholder="RRX-..." style="font-family:monospace;text-transform:uppercase">
+        </div>
+        <div class="field-wrap">
+          <label>URGENT RIDER INSTRUCTION</label>
+          <input type="text" id="uMsg" class="input" required placeholder="Deliver urgently today">
+        </div>
+        <div class="field-wrap full">
+          <button type="submit" class="btn-pink" style="width:100%">SEND URGENT ALERT</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-boxes-stacked"></i> HUB PARCELS &amp; RIDER / DRIVER HANDOVER</span>
+        <select id="assignStaffSel" class="select" style="width:auto;min-width:200px;padding:7px 11px;font-size:0.7rem">
+          <option value="">Select Rider or Driver</option>
+        </select>
+      </div>
+      <div id="mgrParcelsBox" class="parcel-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span class="shimmer-text"><i class="fa-solid fa-calendar-days"></i> DATE-WISE HUB ACTIVITY</span>
+        <input type="date" id="mDateFilter" class="input" style="width:auto;padding:6px 10px;font-size:0.7rem" onchange="loadManagerHistory()">
+      </div>
+      <div id="mgrHistoryBox"></div>
+    </section>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const MGR_TOKEN_KEY = 'rorraxy_mgr_token';
+let mgrToken = localStorage.getItem(MGR_TOKEN_KEY) || '';
+let mgrUser = null;
+
+function getApiBase() {
+  const o = window.location.origin;
+  return (!o || o === 'null' || window.location.protocol === 'file:' || window.location.protocol === 'blob:') ? 'https://rorraxy.com' : o;
+}
+
+function toast(msg, ok = true) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color:${ok ? '#4ade80' : '#ff2a85'}"></i> <span>${msg}</span>`;
+  el.classList.add('show');
+  clearTimeout(window._mt);
+  window._mt = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+async function mgrApi(path, opts = {}) {
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+  if (mgrToken) headers['Authorization'] = `Bearer ${mgrToken}`;
+  const r = await fetch(`${getApiBase()}${path}`, Object.assign({}, opts, { headers, cache: 'no-store' }));
+  return r.json();
+}
+
+function showStep1() {
+  document.getElementById('mgrStep2').style.display = 'none';
+  document.getElementById('mgrStep1').style.display = 'block';
+}
+
+async function requestManagerOtp(ev) {
+  ev.preventDefault();
+  const res = await mgrApi('/api/courier/auth', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: 'request_code',
+      account_type: 'staff',
+      role: 'manager',
+      lock_role: true,
+      email: document.getElementById('mEmail').value.trim().toLowerCase(),
+      mobile_number: document.getElementById('mMobile').value.trim(),
+      full_name: document.getElementById('mName').value.trim(),
+      zone_name: document.getElementById('mZone').value.trim(),
+      turnstile_token: document.querySelector('[name="cf-turnstile-response"]')?.value || '',
+    }),
+  });
+  if (!res.success) return toast(res.error || 'Request failed.', false);
+  document.getElementById('mgrStep1').style.display = 'none';
+  document.getElementById('mgrStep2').style.display = 'block';
+  toast('6-digit code sent.', true);
+}
+
+async function verifyManagerOtp(ev) {
+  ev.preventDefault();
+  const res = await mgrApi('/api/courier/auth', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: 'verify_code',
+      email: document.getElementById('mEmail').value.trim().toLowerCase(),
+      mobile_number: document.getElementById('mMobile').value.trim(),
+      code: document.getElementById('mCode').value.trim(),
+    }),
+  });
+  if (!res.success || !res.session_token) return toast(res.error || 'Verification failed.', false);
+  if (res.role !== 'manager' && res.role !== 'admin') return toast('Manager account required.', false);
+  mgrToken = res.session_token;
+  localStorage.setItem(MGR_TOKEN_KEY, mgrToken);
+  await enterManager();
+}
+
+async function enterManager() {
+  const s = await mgrApi('/api/courier/auth?action=session');
+  if (!s.success || !s.authenticated) return logoutManager();
+  mgrUser = s.user;
+  document.getElementById('mgrAuthCard').style.display = 'none';
+  document.getElementById('mgrWorkspace').style.display = 'flex';
+  document.getElementById('mgrSessionBar').style.display = 'flex';
+  document.getElementById('mIdDisp').innerText = mgrUser.account_id;
+  document.getElementById('mgrPill').innerText = `${mgrUser.role.toUpperCase()} • ${mgrUser.zone_name || ''}`;
+  await refreshManager();
+}
+
+async function refreshManager() {
+  const [cRes, stRes, staffRes] = await Promise.all([
+    mgrApi('/api/courier/movement?sheet=custody'),
+    mgrApi('/api/courier/movement?sheet=settlement'),
+    mgrApi('/api/courier/auth?action=staff_list'),
+    loadManagerHistory(),
+  ]);
+  const list = cRes.shipments || [];
+  document.getElementById('mParcelCnt').innerText = list.length;
+  document.getElementById('mDelivCnt').innerText = stRes.delivered_count || 0;
+  document.getElementById('mCommDisp').innerText = `৳${Number(stRes.total_commission || 0).toFixed(0)}`;
+
+  const staff = (staffRes.staff || []).filter((x) => x.role === 'rider' || x.role === 'driver');
+  document.getElementById('assignStaffSel').innerHTML = '<option value="">Select Rider or Driver</option>' +
+    staff.map((x) => `<option value="${x.staff_id}">${x.full_name} (${x.role.toUpperCase()})</option>`).join('');
+
+  const box = document.getElementById('mgrParcelsBox');
+  if (!list.length) {
+    box.innerHTML = '<div style="text-align:center;color:var(--gray);padding:16px;font-size:0.74rem">No hub parcels yet.</div>';
+    return;
+  }
+  box.innerHTML = list.map((p) => `
+    <div class="parcel-row">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <strong style="font-family:monospace;color:#fcf6ba">${p.tracking_code}</strong>
+        <span class="badge">${p.current_status} • ${(p.route_type || 'local').toUpperCase()}</span>
+      </div>
+      <div style="font-size:0.74rem;text-transform:none">${p.customer_name} • ${p.customer_phone} • ${p.shipping_address} • <strong>৳${Number(p.cod_amount || 0).toFixed(0)}</strong></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-soft" onclick="mgrAction('${p.tracking_code}', 'receive')"><i class="fa-solid fa-inbox"></i> RECEIVE AT HUB</button>
+        <button type="button" class="btn-gold" onclick="mgrHandover('${p.tracking_code}')"><i class="fa-solid fa-share"></i> ASSIGN RIDER/DRIVER</button>
+        <button type="button" class="btn-pink" onclick="mgrAction('${p.tracking_code}', 'mark_return', true)"><i class="fa-solid fa-rotate-left"></i> RETURN TO SELLER</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function mgrAction(code, action, completeToSeller = false) {
+  const res = await mgrApi('/api/courier/movement', {
+    method: 'POST',
+    body: JSON.stringify({ action, tracking_code: code, complete_to_seller: completeToSeller }),
+  });
+  toast(res.success ? res.message : (res.error || 'Failed'), Boolean(res.success));
+  if (res.success) await refreshManager();
+}
+
+async function mgrHandover(code) {
+  const target = document.getElementById('assignStaffSel').value;
+  if (!target) return toast('Select a Rider or Driver first.', false);
+  const res = await mgrApi('/api/courier/movement', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'handover', tracking_code: code, target_staff_id: target }),
+  });
+  toast(res.success ? res.message : (res.error || 'Failed'), Boolean(res.success));
+  if (res.success) await refreshManager();
+}
+
+async function sendUrgentNote(ev) {
+  ev.preventDefault();
+  const res = await mgrApi('/api/courier/dispatch', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: 'send_message',
+      tracking_code: document.getElementById('uCode').value.trim().toUpperCase(),
+      message_text: document.getElementById('uMsg').value.trim(),
+      is_urgent_alert: true,
+    }),
+  });
+  toast(res.success ? 'Urgent alert sent to Rider.' : (res.error || 'Failed'), Boolean(res.success));
+  if (res.success) {
+    document.getElementById('uCode').value = '';
+    document.getElementById('uMsg').value = '';
+  }
+}
+
+async function loadManagerHistory() {
+  const d = document.getElementById('mDateFilter')?.value || '';
+  const res = await mgrApi(`/api/courier/movement?sheet=history${d ? `&date=${encodeURIComponent(d)}` : ''}`);
+  const logs = res.logs || [];
+  const wrap = document.getElementById('mgrHistoryBox');
+  if (!logs.length) {
+    wrap.innerHTML = '<div style="font-size:0.72rem;color:var(--gray);text-transform:none">No activity for this date.</div>';
+    return;
+  }
+  const map = new Map();
+  for (const l of logs) {
+    const k = l.log_date || String(l.created_at || '').slice(0, 10) || 'Date';
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(l);
+  }
+  wrap.innerHTML = Array.from(map.entries()).map(([day, rows]) => `
+    <div class="date-block">
+      <div class="date-head"><span>${day}</span><span>${rows.length} LOGS</span></div>
+      ${rows.map((r) => `<div class="log-line"><strong>${r.tracking_code}</strong> • ${r.action_type} — ${r.note || r.to_status}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function logoutManager() {
+  localStorage.removeItem(MGR_TOKEN_KEY);
+  mgrToken = '';
+  mgrUser = null;
+  document.getElementById('mgrWorkspace').style.display = 'none';
+  document.getElementById('mgrSessionBar').style.display = 'none';
+  document.getElementById('mgrAuthCard').style.display = 'block';
+  showStep1();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (mgrToken) enterManager();
+});
+</script>
+</body>
+</html>
